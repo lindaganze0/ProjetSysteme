@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Travaux</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body{
+           font-family: 'Poppins', sans-serif;
+           padding: 20px;
+           background-image: url(bg.jpg.png);
+           background-size: cover;
+           background-repeat: no-repeat;
+           background-position: center;
+           background-attachment: fixed;
+           color: white;
+        }
+
+        .travail{
+           border: 1px solid #ccc;
+           padding: 15px;
+           margin-bottom: 10px;
+           border-radius: 10px;
+           background-color: #f9f9f9
+        }
+
+        .titre{
+           font-weight: bold;
+           font-size: 1.2rem;
+        }
+
+        .overlay{
+           position: fixed;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: 100%;
+           background-color: rgba(0, 0, 0,0.4);
+           z-index: -1;
+        }
+
+        .description{
+           margin-top: 5px;
+        }
+
+        .contenu{
+           background-color: rgba(255, 255, 255, 0.1);
+           backdrop-filter: blur(6px);
+           padding: 30px;
+           border-radius: 15px;
+           margin: 80px auto;
+           max-width: 800px;
+           color: white;
+           text-align: center;
+        }
+
+        #liste-travaux{
+          margin-top: 20px;
+        }
+
+        #liste-travaux div{
+           background-color: rgba(255, 255, 255, 0.1);
+           padding: 15px;
+           border-radius: 10px;
+           margin-bottom: 20px;
+           box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        #liste-travaux h3{
+           color: #ffd700;
+           margin-bottom: 10px;
+        }
+
+        #liste-travaux p{
+           color: white;
+           margin: 5px 0;
+           font-size: 16px;
+         }
+
+         #liste-travaux strong{
+            color: #00ffcc;  
+             }
+          #liste-travaux p{
+            text-align: center;
+            font-style: italic;
+            color: #ffdddd;
+          }   
+
+          .back-btn {
+              display: inline-block;
+              margin-top: 10px;
+             text-decoration: none;
+             color: #2b7de9;
+             font-weight: bold;
+          }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+ <div class="contenu">
+<h1>Liste des travaux communautaires</h1>
+<div id="liste-travaux"></div>
+  <a href="index.html" class="back-btn"> Retour à l’accueil</a>
+ </div> 
+
+<script>
+  const travaux = JSON.parse(localStorage.getItem("travaux")) || [];
+
+  const div = document.getElementById("liste-travaux");
+
+  if (travaux.length === 0) {
+    div.innerHTML = "<p>Aucun travail enregistré.</p>";
+  } else {
+    travaux.forEach(travail => {
+      const bloc = document.createElement("div");
+      bloc.innerHTML = `
+        <h3>${travail.titre}</h3>
+        <p><strong>Début :</strong> ${travail.debut}</p>
+        <p><strong>Fin :</strong> ${travail.fin}</p>
+        <p><strong>Lieu :</strong> ${travail.lieu}</p>
+        <p><strong>Description :</strong> ${travail.description}</p>
+        <hr>
+      `;
+      div.appendChild(bloc);
+    });
+  }
+</script>
+
+    
+</body>
+</html>

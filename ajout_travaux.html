@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajout d’un travail</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+  <div class="form-container">
+    <h1>Ajouter un nouveau travail communautaire</h1>
+
+    <form action="#" method="POST">
+      <label for="titre">Titre du travail :</label>
+      <input type="text" id="titre" name="titre" required>
+
+      <label for="debut">Date de début :</label>
+      <input type="date" id="debut" name="debut" required>
+
+      <label for="fin">Date de fin :</label>
+      <input type="date" id="fin" name="fin" required>
+
+      <label for="lieu">Lieu :</label>
+      <input type="text" id="lieu" name="lieu" required>
+
+      <label for="description">Description :</label>
+      <textarea id="description" name="description" rows="4" required></textarea>
+
+      <button type="submit" class="btn">Enregistrer</button>
+    </form>
+
+    <p><a href="index.html" class="retour">← Retour à l'accueil</a></p>
+  </div>
+  <script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault(); // empêche la page de se recharger
+
+    // Récupération des données du formulaire
+    const titre = document.getElementById("titre").value;
+    const debut = document.getElementById("debut").value;
+    const fin = document.getElementById("fin").value;
+    const lieu = document.getElementById("lieu").value;
+    const description = document.getElementById("description").value;
+
+    // Création d'un objet travail
+    const travail = { titre, debut, fin, lieu, description };
+
+    // Récupérer l'ancienne liste
+    let travaux = JSON.parse(localStorage.getItem("travaux")) || [];
+
+    // Ajouter le nouveau travail
+    travaux.push(travail);
+
+    // Sauvegarder dans localStorage
+    localStorage.setItem("travaux", JSON.stringify(travaux));
+
+    // Message de confirmation
+    alert("Travail enregistré avec succès !");
+
+    // Réinitialiser le formulaire
+    this.reset();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Créer un mot de passe</title>
+  <style>
+    body {
+      background-color: #f0f4f8;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button[type="submit"] {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .back-link {
+      margin-top: 20px;
+      display: inline-block;
+      text-decoration: underline;
+      color: #007BFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Créer le mot de passe de la mairie</h2>
+    <form id="formMdp">
+      <input type="password" id="motdepasse" placeholder="Créer un mot de passe" required />
+      <button type="submit">Enregistrer</button>
+    </form>
+    <div id="message" class="message"></div>
+    <a href="connexion.html" class="back-link">Retour à la connexion</a>
+  </div>
+
+  <script>
+    const form = document.getElementById("formMdp");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const motdepasse = document.getElementById("motdepasse").value.trim();
+
+      if (motdepasse.length < 4) {
+        message.textContent = "Le mot de passe doit contenir au moins 4 caractères.";
+        message.style.color = "red";
+        return;
+      }
+
+      localStorage.setItem("mairie_motdepasse", motdepasse);
+      message.textContent = "Mot de passe enregistré avec succès !";
+      message.style.color = "green";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

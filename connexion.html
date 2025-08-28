@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion Mairie</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #e6f0ff; /* Couleur douce */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .btn {
+      background-color: #2b7de9;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 15px;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background-color: #1f5fb8;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      color: #2b7de9;
+      font-weight: bold;
+    }
+
+    .lien-mdp{
+      color: #004aad;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .lien-mdp:hover{
+       text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Connexion Mairie</h2>
+    <form id="formConnexion">
+      <input type="password" id="mdp" placeholder="Mot de passe" required>
+      <button type="submit">Se connecter</button>
+      <p id="erreur" class="error"></p>
+      <P><a href="creer_motdepasse.html" class="lien-mdp">Créer un mot de passe</a></P>
+    </form>
+    <a href="index.html" class="back-btn">← Retour à l’accueil</a>
+  </div>
+  <script>
+    function verifierMotDePasse(event)
+    {
+      event.preventDefault();
+      const mdpSaisi = document.getElementByld("mdp").value;
+      const motDePasseStocke = localStorage.getItem("motDePasse")|| "mairie2025";
+      if (mdpSaisi === motDePasseStocke){
+        window.location.href = "ajout_travaux.html";
+      } else{
+        document.getElementByld("erreur").textcontent =  "Mot de passe incorrect !";
+      }
+    }
+    document.getElementById("formConnexion").addEventListener("submit", verifierMotDePasse);
+  </script>
+</body>
+</html>
